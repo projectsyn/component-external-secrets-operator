@@ -2,4 +2,6 @@
 
 external-secrets-operator is a Commodore component to manage external-secrets-operator.
 
+In addition to the External Secrets Operator and user-defined custom resources, the component also deploys a `ValidatingAdmissionPolicy` which denies custom resources which would send the controller service account's token to any external endpoints.
+
 See the xref:references/parameters.adoc[parameters] reference for further details.
