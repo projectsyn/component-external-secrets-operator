@@ -5,8 +5,8 @@ metadata:
     app.kubernetes.io/instance: external-secrets
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.8.0
-    helm.sh/chart: external-secrets-2.8.0
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
   name: external-secrets-controller
 rules:
   - apiGroups:
@@ -99,7 +99,6 @@ rules:
     resources:
       - namespaces
     verbs:
-      - update
       - patch
   - apiGroups:
       - ''
@@ -158,8 +157,8 @@ metadata:
     app.kubernetes.io/instance: external-secrets
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.8.0
-    helm.sh/chart: external-secrets-2.8.0
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
     rbac.authorization.k8s.io/aggregate-to-edit: 'true'
     rbac.authorization.k8s.io/aggregate-to-view: 'true'
@@ -192,6 +191,7 @@ rules:
       - quayaccesstokens
       - passwords
       - sshkeys
+      - stssessiontokens
       - vaultdynamicsecrets
       - webhooks
       - grafanas
@@ -210,8 +210,8 @@ metadata:
     app.kubernetes.io/instance: external-secrets
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.8.0
-    helm.sh/chart: external-secrets-2.8.0
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
     rbac.authorization.k8s.io/aggregate-to-admin: 'true'
     rbac.authorization.k8s.io/aggregate-to-edit: 'true'
   name: external-secrets-edit
@@ -220,43 +220,13 @@ rules:
       - external-secrets.io
     resources:
       - externalsecrets
-      - secretstores
-      - clustersecretstores
       - pushsecrets
-      - clusterpushsecrets
     verbs:
       - create
-      - delete
-      - deletecollection
       - patch
       - update
-  - apiGroups:
-      - generators.external-secrets.io
-    resources:
-      - acraccesstokens
-      - cloudsmithaccesstokens
-      - clustergenerators
-      - ecrauthorizationtokens
-      - fakes
-      - gcraccesstokens
-      - githubaccesstokens
-      - gitlabdeploytokens
-      - quayaccesstokens
-      - passwords
-      - sshkeys
-      - vaultdynamicsecrets
-      - webhooks
-      - grafanas
-      - generatorstates
-      - mfas
-      - beyondtrustworkloadcredentialsdynamicsecrets
-      - uuids
-    verbs:
-      - create
       - delete
       - deletecollection
-      - patch
-      - update
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -265,8 +235,76 @@ metadata:
     app.kubernetes.io/instance: external-secrets
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.8.0
-    helm.sh/chart: external-secrets-2.8.0
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
+  name: external-secrets-platform-admin
+rules:
+  - apiGroups:
+      - external-secrets.io
+    resources:
+      - secretstores
+      - clustersecretstores
+      - clusterexternalsecrets
+      - clusterpushsecrets
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - delete
+      - deletecollection
+      - patch
+      - update
+  - apiGroups:
+      - generators.external-secrets.io
+    resources:
+      - clustergenerators
+      - acraccesstokens
+      - cloudsmithaccesstokens
+      - ecrauthorizationtokens
+      - fakes
+      - gcraccesstokens
+      - githubaccesstokens
+      - gitlabdeploytokens
+      - quayaccesstokens
+      - passwords
+      - sshkeys
+      - stssessiontokens
+      - vaultdynamicsecrets
+      - webhooks
+      - grafanas
+      - mfas
+      - beyondtrustworkloadcredentialsdynamicsecrets
+      - uuids
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+      - deletecollection
+  - apiGroups:
+      - generators.external-secrets.io
+    resources:
+      - generatorstates
+    verbs:
+      - get
+      - list
+      - watch
+      - patch
+      - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/instance: external-secrets
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: external-secrets
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
     servicebinding.io/controller: 'true'
   name: external-secrets-servicebindings
 rules:
@@ -287,8 +325,8 @@ metadata:
     app.kubernetes.io/instance: external-secrets
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.8.0
-    helm.sh/chart: external-secrets-2.8.0
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
   name: external-secrets-controller
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -306,8 +344,8 @@ metadata:
     app.kubernetes.io/instance: external-secrets
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.8.0
-    helm.sh/chart: external-secrets-2.8.0
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
   name: external-secrets-leaderelection
   namespace: syn-external-secrets-operator
 rules:
@@ -344,8 +382,8 @@ metadata:
     app.kubernetes.io/instance: external-secrets
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.8.0
-    helm.sh/chart: external-secrets-2.8.0
+    app.kubernetes.io/version: v3.0.0
+    helm.sh/chart: external-secrets-3.0.0
   name: external-secrets-leaderelection
   namespace: syn-external-secrets-operator
 roleRef:
